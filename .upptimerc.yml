@@ -10,6 +10,9 @@ repo: status
 # ranges with 403. Measured on the fleet 2026-08-04: an identical request got 200
 # from a residential address and 403 from a VPS. Without this the page would sit
 # permanently red for a reason that has nothing to do with the services.
+#
+# ONLY SITES THE PUBLIC INTERNET CAN REACH. A private one reads as down forever and
+# hides a real incident beside it.
 sites:
   - name: LibreChat
     url: https://chat.m0r.phd/health
@@ -19,11 +22,6 @@ sites:
   - name: Authelia
     # /api/health needs no authentication and does not touch storage.
     url: https://auth.m0r.phd/api/health
-    headers:
-      - "User-Agent: upptime-m0r-phd/1.0 (+https://github.com/senomorf/status)"
-
-  - name: Komodo
-    url: https://komodo.m0r.phd/
     headers:
       - "User-Agent: upptime-m0r-phd/1.0 (+https://github.com/senomorf/status)"
 
@@ -41,8 +39,10 @@ status-website:
   name: m0r.phd status
   introTitle: "Status of the **m0r.phd** services"
   introMessage: >
-    Checked every five minutes from GitHub Actions, outside the infrastructure being
-    watched. Incidents open as issues in
+    Checked from GitHub Actions, outside the infrastructure being watched. GitHub runs
+    the check only a few times a day, so a new outage can take hours to show; "Run
+    workflow" on [Uptime CI](https://github.com/senomorf/status/actions/workflows/uptime.yml)
+    checks at once. Incidents open as issues in
     [this repository](https://github.com/senomorf/status).
   navbar:
     - title: Status
@@ -50,7 +50,7 @@ status-website:
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
 
-# GitHub Actions `schedule` is best-effort: a 5-minute cron routinely drifts to 30+
-# minutes under load, and runs can be skipped silently. That is survivable for a
+# GitHub Actions `schedule` is best-effort: this 5-minute cron ran 1 to 6 times a day
+# in December 2026, and the skipped runs leave no trace. That is survivable for a
 # status page and NOT survivable for alerting, which is why cloudlab-uptime stays
 # on dunkirk with OnFailure to ntfy. The two are complementary, not redundant.
