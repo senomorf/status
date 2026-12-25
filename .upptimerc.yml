@@ -54,3 +54,6 @@ status-website:
 # in December 2026, and the skipped runs leave no trace. That is survivable for a
 # status page and NOT survivable for alerting, which is why cloudlab-uptime stays
 # on dunkirk with OnFailure to ntfy. The two are complementary, not redundant.
+
+# The workflow files are kept by hand: Upptime's daily template update rewrites them, and GitHub refuses
+# that push to the workflow's own token (senomorf/homelab#6556).
