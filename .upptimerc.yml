@@ -30,6 +30,16 @@ sites:
     headers:
       - "User-Agent: upptime-m0r-phd/1.0 (+https://github.com/senomorf/status)"
 
+  - name: Recording watcher
+    # Signed out it sends everyone to the sign-in page, and that redirect is the answer wanted: following it
+    # would only ask Authelia again. So this says that the site's front door works, not that a recording plays.
+    url: https://watch.m0r.phd/
+    maxRedirects: 0
+    expectedStatusCodes:
+      - 302
+    headers:
+      - "User-Agent: upptime-m0r-phd/1.0 (+https://github.com/senomorf/status)"
+
 status-website:
   # Served from senomorf.github.io/status, NOT from a name on the m0r.phd zone.
   # That is the point: a Cloudflare incident would otherwise take down both the
