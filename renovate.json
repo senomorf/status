@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Keeps the status page's software current without anyone: one PR a week, merged by Renovate itself. ignoreTests because pull requests here run no checks; the 7 days let a bad or hijacked release be found first, and each action is pinned to a commit so a moved tag changes nothing.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "enabledManagers": ["github-actions"],
+  "timezone": "Asia/Bangkok",
+  "schedule": ["* 0-6 * * 3"],
+  "dependencyDashboard": { "enabled": false },
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "status page",
+      "separateMajorMinor": false,
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "ignoreTests": true
+    }
+  ]
+}

@@ -55,5 +55,5 @@ status-website:
 # status page and NOT survivable for alerting, which is why cloudlab-uptime stays
 # on dunkirk with OnFailure to ntfy. The two are complementary, not redundant.
 
-# The workflow files are kept by hand: Upptime's daily template update rewrites them, and GitHub refuses
-# that push to the workflow's own token (senomorf/homelab#6556).
+# The workflow files are kept by hand, since GitHub refuses the push of Upptime's own daily template update
+# (senomorf/homelab#6556). Renovate moves the versions in them (renovate.json).
